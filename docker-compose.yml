@@ -1,0 +1,30 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: app
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      retries: 30
+
+  api:
+    build: ./api
+    ports: ["8080:8080"]
+    environment:
+      TEST_MODE: "1"
+      AI_PROVIDER: "mock"
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: app
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./web
+    ports: ["3000:3000"]
+    depends_on: [api]
