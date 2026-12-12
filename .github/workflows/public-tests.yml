@@ -12,7 +12,7 @@ jobs:
 
       # Build and start the Docker containers in detached mode
       - name: Build and start Docker containers
-        run: docker compose up --build -d
+        run: docker compose up --build -d --wait --wait-timeout 300
 
       # Set up Python environment
       - name: Set up Python
